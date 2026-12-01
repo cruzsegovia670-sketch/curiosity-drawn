@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Drawn Stories Poster: Connect TikTok</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .codebox { font-family: ui-monospace, Consolas, monospace; font-size: 1rem; word-break: break-all; padding: 12px; border: 1px solid currentColor; border-radius: 6px; }
+    .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    button { font: inherit; padding: 8px 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Curiosity Drawn</a>
+  <nav aria-label="Site">
+    <a href="tiktok-privacy.html">TikTok Privacy</a>
+    <a href="tiktok-terms.html">TikTok Terms</a>
+  </nav>
+</header>
+<main>
+  <h1>Connect TikTok</h1>
+  <p id="status">Reading the reply from TikTok...</p>
+  <div id="ok" hidden>
+    <p>TikTok approved the connection. Copy this one-time code and paste it into the connect window on the creator's computer. It expires in a few minutes and works only once.</p>
+    <div class="codebox" id="code"></div>
+    <div class="row"><button type="button" id="copy">Copy code</button><span id="copied" role="status"></span></div>
+  </div>
+  <p>This page runs only in your browser. It does not send the code anywhere.</p>
+</main>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error");
+    var status = document.getElementById("status");
+    if (code) {
+      document.getElementById("code").textContent = code;
+      document.getElementById("ok").hidden = false;
+      status.textContent = "Connected.";
+      document.getElementById("copy").addEventListener("click", function () {
+        navigator.clipboard.writeText(code).then(function () { document.getElementById("copied").textContent = "Copied."; });
+      });
+      history.replaceState(null, "", location.pathname);
+    } else if (err) {
+      status.textContent = "TikTok did not connect: " + (q.get("error_description") || err) + ". Close this page and try again.";
+    } else {
+      status.textContent = "This page is used only while connecting a TikTok account to Drawn Stories Poster.";
+    }
+  })();
+</script>
+</body>
+</html>
