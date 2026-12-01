@@ -36,9 +36,16 @@
     var q = new URLSearchParams(location.search), code = q.get("code"), err = q.get("error");
     var status = document.getElementById("status");
     if (code) {
+      var state = q.get("state") || "";
+      if (state.charAt(0) === "L") {
+        // the connect helper is listening on this computer: hand the code straight to it (it expires within moments)
+        status.textContent = "Finishing the connection on this computer...";
+        location.replace("http://127.0.0.1:8765/tiktok?code=" + encodeURIComponent(code));
+        return;
+      }
       document.getElementById("code").textContent = code;
       document.getElementById("ok").hidden = false;
-      status.textContent = "Connected.";
+      status.textContent = "Almost done: copy this code now.";
       document.getElementById("copy").addEventListener("click", function () {
         navigator.clipboard.writeText(code).then(function () { document.getElementById("copied").textContent = "Copied."; });
       });
